@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 — For Paakhi ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kalam:wght@400;700&family=Noto+Serif+Devanagari:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Rozha+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #240814;
+      --bg-mid: #3b0d1f;
+      --bg-glow: #6b1a33;
+      --blush: #f4a7b9;
+      --gold: #f3d28c;
+      --gold-rich: #d4af37;
+      --cream: #fff6ec;
+      --rose-gold: #d99b9b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: var(--cream);
+      background: radial-gradient(circle at 50% 18%, var(--bg-glow) 0%, var(--bg-mid) 48%, var(--bg-deep) 100%);
+    }
+
+    .font-vibes { font-family: 'Great Vibes', cursive; }
+    .font-serif-lux { font-family: 'Playfair Display', 'Noto Serif Devanagari', serif; }
+    .font-kalam { font-family: 'Kalam', 'Noto Serif Devanagari', cursive, sans-serif; }
+    .font-royal-hi { font-family: 'Rozha One', 'Noto Serif Devanagari', serif; }
+
+    /* Background Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ambient Glow Orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 66px 18px 86px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.5s;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    /* 3D Golden 2027 Typography */
+    .gold-3d {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      background: linear-gradient(180deg, #fffbe6 0%, #f3d28c 32%, #d4af37 60%, #9c7420 86%, #f3d28c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(243, 210, 140, 0.55))
+              drop-shadow(0 2px 0 rgba(36, 8, 20, 0.95));
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    .neon-script {
+      color: var(--cream);
+      text-shadow:
+        0 0 10px rgba(244, 167, 185, 0.9),
+        0 0 24px rgba(243, 210, 140, 0.7),
+        0 0 42px rgba(217, 155, 155, 0.55);
+    }
+
+    /* Impressive Royal Hindi Greeting & Sign-off */
+    .royal-glow-gold {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      color: #fff3cf;
+      text-shadow:
+        0 0 12px rgba(243, 210, 140, 0.85),
+        0 0 26px rgba(212, 175, 55, 0.55),
+        0 2px 4px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.02em;
+    }
+
+    .royal-glow-rose {
+      color: #ffe8ee;
+      text-shadow:
+        0 0 12px rgba(244, 167, 185, 0.85),
+        0 0 24px rgba(243, 210, 140, 0.55),
+        0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Animated Bird Emblem */
+    @keyframes birdFlutter {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(-6deg) scale(1.06); }
+    }
+    @keyframes wingBeat {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.72); }
+    }
+    .bird-emblem {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin-left: 8px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 10px rgba(243, 210, 140, 0.85));
+      animation: birdFlutter 3s ease-in-out infinite;
+    }
+    .bird-emblem .wing {
+      transform-origin: 24px 22px;
+      animation: wingBeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes shimmerBtn {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Beautiful Buttons */
+    .btn-gold {
+      background: linear-gradient(120deg, #f3d28c 0%, #d4af37 45%, #fff0c2 65%, #b58927 100%);
+      background-size: 220% 220%;
+      animation: shimmerBtn 5s ease infinite;
+      color: #240814;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(243, 210, 140, 0.6); }
+    .btn-gold:active { transform: scale(0.96); }
+
+    .btn-glass {
+      background: rgba(59, 13, 31, 0.72);
+      border: 1px solid rgba(243, 210, 140, 0.45);
+      color: var(--cream);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .btn-glass:hover { background: rgba(107, 26, 51, 0.85); border-color: rgba(243, 210, 140, 0.8); }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(59, 13, 31, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(243, 210, 140, 0.4);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Gift Box */
+    .gift-scene {
+      width: 112px;
+      height: 112px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatGentle 3.4s ease-in-out infinite;
+    }
+    .gift-box {
+      position: relative;
+      width: 88px;
+      height: 82px;
+    }
+    .gift-box.large {
+      width: 124px;
+      height: 112px;
+    }
+    .gift-base {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 76%;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #7a1839 0%, #3b0d1f 100%);
+      border: 1.5px solid rgba(243, 210, 140, 0.65);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .gift-base::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 16px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #d4af37, #f3d28c, #b58927);
+    }
+    .gift-lid {
+      position: absolute;
+      top: 0; left: -6%; right: -6%;
+      height: 30%;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #8e1f44 0%, #5b1029 100%);
+      border: 1.5px solid rgba(243, 210, 140, 0.78);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      transform-origin: left bottom;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      z-index: 2;
+    }
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 16px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #d4af37, #f3d28c, #b58927);
+    }
+    .gift-bow {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+    }
+    .gift-bow span {
+      width: 18px; height: 16px;
+      border-radius: 50% 50% 0 50%;
+      border: 3px solid #f3d28c;
+      transform: rotate(-35deg);
+      box-shadow: 0 0 10px rgba(243, 210, 140, 0.55);
+    }
+    .gift-bow span:last-child {
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(35deg);
+    }
+    .gift-box.open .gift-lid {
+      transform: translate(-18px, -38px) rotate(-32deg);
+      opacity: 0.25;
+    }
+
+    /* Slide 2: Envelope, Wax Slider & Love Letter */
+    .envelope-wrap {
+      position: relative;
+      width: min(320px, 86vw);
+      height: 196px;
+      perspective: 1000px;
+      margin: 0 auto;
+    }
+    .envelope-back {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, #6b1a33, #3b0d1f);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(243, 210, 140, 0.52);
+    }
+    .envelope-front {
+      position: absolute; inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .envelope-front::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #5b1029 50%, #3a0919 50%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #7a1839 0%, #3b0d1f 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+    .envelope-wrap.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .wax-seal {
+      position: absolute;
+      top: 52%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c93b5c, #6e142e 70%, #3d0912 100%);
+      border: 2px solid rgba(243, 210, 140, 0.85);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(243, 210, 140, 0.45);
+      transition: transform 0.35s ease, opacity 0.4s ease;
+    }
+    .envelope-wrap.open .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.45); pointer-events: none; }
+
+    /* Horizontal Slide-to-Unseal Track */
+    .slide-track {
+      position: relative;
+      width: min(280px, 82vw);
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(36, 8, 20, 0.85);
+      border: 1px solid rgba(243, 210, 140, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .slide-track-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(244, 167, 185, 0.28), rgba(243, 210, 140, 0.42));
+      pointer-events: none;
+    }
+    .slide-thumb {
+      position: absolute;
+      left: 4px; top: 4px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f3d28c, #d4af37 70%, #9c7420 100%);
+      color: #240814;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      cursor: grab;
+      box-shadow: 0 0 14px rgba(243, 210, 140, 0.6);
+      z-index: 2;
+    }
+
+    .letter-paper {
+      max-height: 62vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(45, 10, 24, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(243, 210, 140, 0.48);
+      border-radius: 18px;
+      padding: 20px 20px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(243, 210, 140, 0.08) 32px
+      );
+      background-attachment: local;
+      display: block;
+    }
+    #letter-text {
+      font-family: 'Kalam', 'Noto Serif Devanagari', cursive, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.82;
+      color: var(--cream);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      display: block;
+      position: static;
+    }
+    #letter-footer {
+      display: block;
+      position: static;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(243, 210, 140, 0.38);
+      text-align: right;
+    }
+
+    /* Slide 3: Polaroids */
+    .polaroid {
+      background: #fff8f0;
+      padding: 10px 10px 18px;
+      border-radius: 6px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .polaroid:hover {
+      box-shadow: 0 20px 42px rgba(243, 210, 140, 0.32);
+    }
+    .washi-tape {
+      position: absolute;
+      top: -10px; left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px; height: 20px;
+      background: rgba(244, 167, 185, 0.6);
+      border-radius: 2px;
+      backdrop-filter: blur(2px);
+      z-index: 2;
+    }
+    .polaroid-photo {
+      width: 100%; height: 185px;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      background: #240814;
+    }
+    .polaroid-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Slide 4: 3D Flip Promise Cards */
+    .flip-card {
+      perspective: 900px;
+      height: 146px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(145deg, rgba(107, 26, 51, 0.88), rgba(59, 13, 31, 0.94));
+      border: 1px solid rgba(243, 210, 140, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #f3d28c 0%, #f4a7b9 100%);
+      color: #240814;
+      box-shadow: 0 12px 28px rgba(243, 210, 140, 0.3);
+    }
+
+    /* Slide 5: Sky Lanterns */
+    @keyframes lanternFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .wish-lantern {
+      background: rgba(59, 13, 31, 0.78);
+      border: 1px solid rgba(243, 210, 140, 0.42);
+      border-radius: 26px 26px 16px 16px;
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+      animation: lanternFloat 4s ease-in-out infinite;
+    }
+    .wish-lantern:nth-child(even) { animation-delay: -2s; }
+    .wish-lantern:hover {
+      box-shadow: 0 10px 24px rgba(243, 210, 140, 0.32);
+    }
+    .wish-lantern.revealed {
+      background: linear-gradient(145deg, rgba(243, 210, 140, 0.95), rgba(244, 167, 185, 0.95));
+      color: #240814;
+      border-color: #fff6ec;
+      box-shadow: 0 0 30px rgba(243, 210, 140, 0.72);
+    }
+
+    /* Slide 6: Press & Hold Ring */
+    .hold-ring-btn {
+      position: relative;
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: rgba(59, 13, 31, 0.85);
+      border: 1px solid rgba(243, 210, 140, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 22px rgba(243, 210, 140, 0.3);
+    }
+    .hold-ring-svg {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .hold-ring-progress {
+      stroke-dasharray: 264;
+      stroke-dashoffset: 264;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    /* Slide 7: Pulsing Hug Heart */
+    @keyframes hugPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(244, 167, 185, 0.45); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(244, 167, 185, 0.8); }
+    }
+    .btn-hug-pulse {
+      animation: hugPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Nav Dots */
+    .nav-dot {
+      width: 9px; height: 9px;
+      border-radius: 999px;
+      background: rgba(243, 210, 140, 0.32);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+    .nav-dot.active {
+      width: 26px;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(243, 210, 140, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="bg-orb w-72 h-72 bg-[#f4a7b9] top-[-60px] left-[-60px]"></div>
+  <div class="bg-orb w-80 h-80 bg-[#f3d28c] bottom-[-80px] right-[-70px]"></div>
+
+  <!-- Fullscreen Particles, Rose Petals & Fireworks Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Top Controls -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 flex items-center justify-between pointer-events-none">
+    <button id="btn-open-editor" type="button" class="pointer-events-auto px-3.5 py-1.5 rounded-full text-xs btn-glass text-[#f3d28c]">
+      ✏️ Customize
+    </button>
+    <span id="slide-counter" class="px-3 py-1 rounded-full text-xs bg-[#3b0d1f]/80 border border-[#f3d28c]/35 text-[#fff6ec]/90 backdrop-blur-sm">
+      1 / 7
+    </span>
+  </header>
+
+  <!-- MAIN SLIDES CONTAINER -->
+  <main class="relative w-full h-full">
+
+    <!-- SLIDE 1: THE GRAND SURPRISE -->
+    <section class="slide active" data-slide="0">
+      <div class="text-center max-w-lg w-full flex flex-col items-center gap-4">
+        <span class="text-xs uppercase tracking-[0.28em] text-[#f3d28c]/90">Happy New Year</span>
+
+        <h1 class="gold-3d text-6xl sm:text-8xl leading-none select-none">2027</h1>
+
+        <div class="flex items-center justify-center flex-wrap">
+          <span id="display-her-name" class="font-vibes neon-script text-5xl sm:text-6xl leading-tight">Paakhi</span>
+          <span class="bird-emblem" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="wing" d="M25 22C22 14 15 9 7 9C11 16 13 21 15 26C19 25 22 24 25 22Z" fill="currentColor" opacity="0.95"/>
+              <path d="M40 16C34 15 29 18 25 22C21 25 16 27 11 27C8 29 6 32 6 34C13 33 19 31 23 28C27 32 33 34 39 33C35 29 33 26 32 23C35 21 38 19 42 18L40 16Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </div>
+
+        <p class="font-serif-lux italic text-lg sm:text-xl text-[#f4a7b9] max-w-md">
+          "To My Favourite Person, My Forever Love ❤️"
+        </p>
+
+        <!-- Clickable Gift Box -->
+        <div id="intro-gift" class="gift-scene my-2" role="button" tabindex="0" aria-label="Tap gift box for confetti">
+          <div class="gift-box">
+            <div class="gift-lid">
+              <div class="gift-bow"><span></span><span></span></div>
+            </div>
+            <div class="gift-base"></div>
+          </div>
+        </div>
+        <p class="font-kalam text-sm text-[#f3d28c]/85 -mt-2">Tap the gift box for a sparkle burst ✨</p>
+
+        <button id="btn-start" type="button" class="btn-gold px-8 py-3.5 rounded-full text-base tracking-wide mt-1">
+          Open Your Surprise ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: MY LOVE LETTER (HINDI) -->
+    <section class="slide" data-slide="1">
+      <div class="text-center max-w-xl w-full flex flex-col items-center gap-3.5">
+        <h2 class="font-serif-lux text-2xl sm:text-3xl text-[#f3d28c]">My Love Letter 💌</h2>
+
+        <!-- Envelope Stage -->
+        <div id="envelope-stage" class="w-full flex flex-col items-center gap-4 mt-1">
+          <div id="envelope" class="envelope-wrap cursor-pointer" role="button" tabindex="0" aria-label="Open envelope">
+            <div class="envelope-back"></div>
+            <div id="envelope-flap" class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <button id="wax-seal-btn" type="button" class="wax-seal animate-pulse" aria-label="Open love letter">❤️</button>
+          </div>
+
+          <!-- Unique Slide-to-Unseal Control -->
+          <div id="unseal-track" class="slide-track" aria-label="Slide to unseal love letter">
+            <div id="unseal-fill" class="slide-track-fill"></div>
+            <span class="text-xs uppercase tracking-[0.18em] text-[#f3d28c]/85 pointer-events-none">Slide to Unseal →</span>
+            <div id="unseal-thumb" class="slide-thumb">❤️</div>
+          </div>
+
+          <button id="btn-open-letter" type="button" class="btn-gold px-7 py-2.5 rounded-full text-sm">
+            Open Letter 💌
+          </button>
+        </div>
+
+        <!-- Open Love Letter Stage -->
+        <div id="letter-stage" class="hidden w-full text-left">
+          <div id="letter-paper" class="letter-paper w-full">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#f3d28c]/35">
+              <div class="flex items-center flex-wrap">
+                <span class="royal-glow-gold text-2xl sm:text-3xl leading-none">
+                  मेरी <span class="letter-her-name-hi">पाखी</span>,
+                </span>
+                <span class="bird-emblem" style="margin-left:6px;" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="wing" d="M25 22C22 14 15 9 7 9C11 16 13 21 15 26C19 25 22 24 25 22Z" fill="currentColor" opacity="0.95"/>
+                    <path d="M40 16C34 15 29 18 25 22C21 25 16 27 11 27C8 29 6 32 6 34C13 33 19 31 23 28C27 32 33 34 39 33C35 29 33 26 32 23C35 21 38 19 42 18L40 16Z" fill="currentColor"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-skip-typing" type="button" class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#f3d28c]/50 text-[#f3d28c] hover:bg-[#f3d28c]/15 transition cursor-pointer">
+                  Read all
+                </button>
+                <button id="btn-close-letter" type="button" class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#f4a7b9]/50 text-[#f4a7b9] hover:bg-[#f4a7b9]/15 transition cursor-pointer">
+                  Seal
+                </button>
+              </div>
+            </div>
+
+            <div id="letter-text"></div>
+
+            <div id="letter-footer" class="hidden">
+              <p class="font-serif-lux text-xs uppercase tracking-[0.22em] text-[#f3d28c]/90">Your Fiancé</p>
+              <p id="display-his-name" class="royal-glow-rose text-2xl sm:text-3xl mt-1 leading-snug">
+                <span class="font-royal-hi">- तुम्हारा</span> <span class="font-vibes text-4xl tracking-wide ml-1">Vinkal</span><span>😊</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: OUR BEAUTIFUL MEMORIES (3 POLAROIDS) -->
+    <section class="slide" data-slide="2">
+      <div class="text-center max-w-4xl w-full flex flex-col items-center gap-3">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#f3d28c]">Scrapbook Gallery 📸</span>
+        <h2 class="font-serif-lux text-xl sm:text-3xl text-[#fff6ec] max-w-xl leading-snug">
+          "My Favourite Memories Have One Thing in Common… <span class="text-[#f3d28c] italic">YOU.</span>"
+        </h2>
+        <p class="font-kalam text-base sm:text-lg text-[#f4a7b9]">Hover to tilt • Tap photo to zoom • Tap 📷 to upload</p>
+
+        <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 w-full max-w-3xl mt-3 px-2"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MY PROMISES TO YOU -->
+    <section class="slide" data-slide="3">
+      <div class="text-center max-w-3xl w-full flex flex-col items-center gap-3">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#f3d28c]">From My Heart 🤝</span>
+        <h2 class="font-serif-lux text-xl sm:text-3xl text-[#fff6ec] max-w-xl leading-snug">
+          "My Promises Aren't Just Words. They're My Commitment."
+        </h2>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <span id="promises-counter" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#3b0d1f]/90 border border-[#f3d28c]/55 text-[#f3d28c] shadow-[0_0_12px_rgba(243,210,140,0.2)]">Revealed: 0 / 5</span>
+          <button id="btn-reveal-all-promises" type="button" class="btn-glass px-3.5 py-1 rounded-full text-xs text-[#f4a7b9]">
+            Reveal All ✨
+          </button>
+        </div>
+
+        <div id="promises-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 w-full mt-2"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MY WISHES FOR YOUR 2027 (6 SKY LANTERNS) -->
+    <section class="slide" data-slide="4">
+      <div class="text-center max-w-3xl w-full flex flex-col items-center gap-3">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#f3d28c]">Sky Lanterns ✨</span>
+        <h2 class="font-serif-lux text-xl sm:text-3xl text-[#fff6ec] max-w-xl leading-snug">
+          "If I Could Wish You a Thousand Things, I'd Still Wish for Your Happiness First."
+        </h2>
+        <p class="font-kalam text-base sm:text-lg text-[#f4a7b9]">Tap any glowing sky lantern to light up its wish</p>
+
+        <div id="wishes-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 w-full max-w-2xl mt-2"></div>
+
+        <div id="wish-floating-card" class="hidden w-full max-w-md glass-card rounded-2xl p-4 mt-2 border border-[#f3d28c]/65">
+          <p id="wish-floating-title" class="font-serif-lux text-lg text-[#f3d28c]"></p>
+          <p id="wish-floating-text" class="font-kalam text-base text-[#fff6ec] mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: A LITTLE GIFT FOR YOU (PRESS & HOLD RING) -->
+    <section class="slide" data-slide="5">
+      <div class="text-center max-w-lg w-full flex flex-col items-center gap-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#f3d28c]">Just For You 🎁</span>
+        <h2 class="font-serif-lux text-2xl sm:text-3xl text-[#fff6ec]">A Little Gift for You</h2>
+
+        <div id="gift-stage" class="flex flex-col items-center gap-4 mt-1">
+          <div id="main-gift-box" class="gift-scene" style="width:136px;height:136px;" role="button" tabindex="0" aria-label="Unwrap gift box">
+            <div class="gift-box large">
+              <div class="gift-lid">
+                <div class="gift-bow"><span></span><span></span></div>
+              </div>
+              <div class="gift-base"></div>
+            </div>
+          </div>
+
+          <button id="hold-unwrap-btn" type="button" class="hold-ring-btn" aria-label="Press and hold to unwrap">
+            <svg class="hold-ring-svg" viewBox="0 0 92 92">
+              <circle cx="46" cy="46" r="42" fill="none" stroke="rgba(243,210,140,0.22)" stroke-width="4" />
+              <circle id="hold-ring-progress" class="hold-ring-progress" cx="46" cy="46" r="42" fill="none" stroke="#f3d28c" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <span class="text-3xl">❤️</span>
+          </button>
+          <p class="font-kalam text-sm text-[#f3d28c]/90 -mt-1">Press &amp; hold heart (1.2s) to unwrap</p>
+
+          <button id="btn-unwrap-gift" type="button" class="btn-glass px-6 py-2 rounded-full text-xs text-[#fff6ec]">
+            Tap to Unwrap 🎁
+          </button>
+        </div>
+
+        <div id="voucher-stage" class="hidden w-full max-w-md glass-card rounded-2xl p-6 text-center border border-[#f3d28c]/70">
+          <span class="text-xs uppercase tracking-[0.24em] text-[#f4a7b9]">Official Love Voucher</span>
+          <h3 id="display-gift-title" class="font-serif-lux text-2xl text-[#f3d28c] mt-2 leading-snug">
+            A Romantic New Year Date &amp; Endless Surprises
+          </h3>
+          <p id="display-gift-message" class="font-kalam text-lg text-[#fff6ec] mt-3 leading-relaxed">
+            Valid Forever with Vinkal ❤️
+          </p>
+          <div class="flex items-center justify-center gap-3 mt-5">
+            <button id="btn-rewrap-gift" type="button" class="btn-glass px-4 py-2 rounded-full text-xs text-[#f3d28c]">
+              Rewrap 🎀
+            </button>
+            <button id="btn-edit-gift-quick" type="button" class="btn-gold px-4 py-2 rounded-full text-xs">
+              Edit Gift ✏️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: OUR 2027 FINALE -->
+    <section class="slide" data-slide="6">
+      <div class="text-center max-w-xl w-full flex flex-col items-center gap-4">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#f3d28c] inline-flex items-center gap-1">
+          <span>Chapter 2027</span>
+          <span class="bird-emblem" style="margin-left:2px;" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="wing" d="M25 22C22 14 15 9 7 9C11 16 13 21 15 26C19 25 22 24 25 22Z" fill="currentColor" opacity="0.95"/>
+              <path d="M40 16C34 15 29 18 25 22C21 25 16 27 11 27C8 29 6 32 6 34C13 33 19 31 23 28C27 32 33 34 39 33C35 29 33 26 32 23C35 21 38 19 42 18L40 16Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </span>
+
+        <div class="polaroid" style="transform: rotate(-1.5deg); width: 220px;">
+          <div class="washi-tape"></div>
+          <div class="polaroid-photo" style="height: 162px;">
+            <img id="finale-photo-img" alt="Our favourite photo" class="hidden" />
+            <div id="finale-photo-placeholder" class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-[#6d142e] via-[#8b1c36] to-[#d99b9b]">
+              <span class="text-4xl mb-1">💑</span>
+              <span class="font-kalam text-white text-base leading-tight">Our Favourite Photo</span>
+            </div>
+            <label class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-[#240814]/85 border border-[#f3d28c]/75 text-[#f3d28c] flex items-center justify-center text-sm cursor-pointer hover:scale-110 transition shadow-md" title="Upload photo">
+              📷
+              <input id="finale-upload-input" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <p class="font-kalam text-base text-[#3b0d1f] font-bold mt-2 text-center">Forever <span class="letter-her-name">Paakhi</span> 🕊️</p>
+        </div>
+
+        <h2 class="font-serif-lux text-2xl sm:text-3xl text-[#f3d28c] leading-snug">
+          New Year. New Dreams.<br />Same Us. Forever Us.
+        </h2>
+
+        <p class="font-kalam text-lg text-[#fff6ec]/95 max-w-md leading-relaxed">
+          The most beautiful part of my 2027 is having you in my life, <span class="letter-her-name">Paakhi</span>. ❤️
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+          <button id="btn-hug" type="button" class="btn-hug-pulse px-5 py-2.5 rounded-full text-sm font-semibold bg-[#f4a7b9]/25 border border-[#f4a7b9]/85 text-[#fff6ec] hover:bg-[#f4a7b9]/40 transition cursor-pointer">
+            One More Hug? 🤗
+          </button>
+          <button id="btn-open-wish-modal" type="button" class="btn-gold px-6 py-2.5 rounded-full text-sm">
+            Send Your Wish Back to Me ❤️
+          </button>
+        </div>
+
+        <button id="btn-replay" type="button" class="btn-glass px-5 py-1.5 rounded-full text-xs text-[#f3d28c] mt-1">
+          Replay Our Journey ↻
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 px-4 py-3 flex items-center justify-between bg-gradient-to-t from-[#240814]/95 via-[#240814]/75 to-transparent">
+    <button id="btn-prev" type="button" class="px-4 py-2 rounded-full text-sm btn-glass disabled:opacity-30">
+      ← Previous
+    </button>
+
+    <div id="nav-dots" class="flex items-center gap-2"></div>
+
+    <button id="btn-next" type="button" class="px-4 py-2 rounded-full text-sm btn-glass text-[#f3d28c] disabled:opacity-30">
+      Next →
+    </button>
+  </nav>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-md w-full polaroid" style="transform: rotate(0deg); cursor: default;">
+      <button id="lightbox-close" type="button" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#3b0d1f] border border-[#f3d28c] text-[#f3d28c] text-lg flex items-center justify-center shadow-lg cursor-pointer">✕</button>
+      <div id="lightbox-media" class="w-full h-80 rounded overflow-hidden flex items-center justify-center bg-[#240814]"></div>
+      <p id="lightbox-caption" class="font-kalam text-xl text-[#3b0d1f] text-center mt-3"></p>
+    </div>
+  </div>
+
+  <!-- HUG MODAL -->
+  <div id="hug-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-6 text-center border border-[#f3d28c]/65">
+      <div class="text-5xl mb-2">🫂❤️</div>
+      <h3 class="font-serif-lux text-2xl text-[#f3d28c] mb-2">Sending You the Tightest Hug</h3>
+      <p class="font-kalam text-lg text-[#fff6ec] leading-relaxed mb-5">
+        Close your eyes for three seconds, <span class="letter-her-name">Paakhi</span>… I'm right there holding you, smiling, and thanking my lucky stars that you're mine. Happy New Year 2027, my love!
+      </p>
+      <button id="hug-close" type="button" class="btn-gold px-6 py-2 rounded-full text-sm">I felt it ❤️</button>
+    </div>
+  </div>
+
+  <!-- WHATSAPP WISH COMPOSER MODAL -->
+  <div id="wish-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-[#f3d28c]/65">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-lux text-xl text-[#f3d28c]">Send Your Wish Back 💌</h3>
+        <button id="wish-modal-close" type="button" class="text-[#f3d28c] text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-[#f4a7b9] mb-3">Write a little New Year note and send it straight to WhatsApp!</p>
+      <textarea id="wish-reply-input" rows="4" class="w-full rounded-xl bg-[#240814]/90 border border-[#f3d28c]/35 text-[#fff6ec] p-3 text-sm focus:outline-none focus:border-[#f3d28c]" placeholder="Happy New Year 2027 my love! I loved the surprise..."></textarea>
+      <div class="flex gap-2 mt-4">
+        <button id="btn-send-whatsapp" type="button" class="flex-1 btn-gold py-2.5 rounded-full text-sm">Send on WhatsApp 💚</button>
+        <button id="btn-copy-reply" type="button" class="btn-glass px-4 py-2.5 rounded-full text-sm text-[#f3d28c]">Copy</button>
+      </div>
+      <p id="copy-feedback" class="hidden text-xs text-center text-[#f3d28c] mt-2">Copied to clipboard! ❤️</p>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZE MODAL -->
+  <div id="editor-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full max-h-[86vh] overflow-y-auto p-6 border border-[#f3d28c]/65">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif-lux text-xl text-[#f3d28c]">Personalize Your Surprise ✏️</h3>
+        <button id="editor-close" type="button" class="text-[#f3d28c] text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs text-[#f4a7b9]">Her Name</span>
+            <input id="edit-her-name" type="text" class="mt-1 w-full rounded-lg bg-[#240814]/90 border border-[#f3d28c]/35 px-3 py-2 text-[#fff6ec]" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-[#f4a7b9]">Sign-off Name</span>
+            <input id="edit-his-name" type="text" class="mt-1 w-full rounded-lg bg-[#240814]/90 border border-[#f3d28c]/35 px-3 py-2 text-[#fff6ec]" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="text-xs text-[#f4a7b9]">Your WhatsApp Number (optional, e.g. 919876543210)</span>
+          <input id="edit-whatsapp" type="text" class="mt-1 w-full rounded-lg bg-[#240814]/90 border border-[#f3d28c]/35 px-3 py-2 text-[#fff6ec]" placeholder="919876543210" />
+        </label>
+        <label class="block">
+          <span class="text-xs text-[#f4a7b9]">Love Letter (Slide 2)</span>
+          <textarea id="edit-letter" rows="4" class="mt-1 w-full rounded-lg bg-[#240814]/90 border border-[#f3d28c]/35 px-3 py-2 text-[#fff6ec]"></textarea>
+        </label>
+        <label class="block">
+          <span class="text-xs text-[#f4a7b9]">Gift Title (Slide 6)</span>
+          <input id="edit-gift-title" type="text" class="mt-1 w-full rounded-lg bg-[#240814]/90 border border-[#f3d28c]/35 px-3 py-2 text-[#fff6ec]" />
+        </label>
+        <label class="block">
+          <span class="text-xs text-[#f4a7b9]">Gift Message / Voucher (Slide 6)</span>
+          <textarea id="edit-gift-msg" rows="2" class="mt-1 w-full rounded-lg bg-[#240814]/90 border border-[#f3d28c]/35 px-3 py-2 text-[#fff6ec]"></textarea>
+        </label>
+      </div>
+      <div class="flex gap-3 mt-5">
+        <button id="btn-save-editor" type="button" class="flex-1 btn-gold py-2.5 rounded-full text-sm">Save Changes ✨</button>
+        <button id="btn-reset-editor" type="button" class="btn-glass px-4 py-2.5 rounded-full text-xs text-[#f4a7b9]">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const STORAGE_KEY = "paakhi_ny2027_royal_v2";
+
+      const DEFAULT_CONFIG = {
+        herName: "Paakhi",
+        hisName: "Vinkal",
+        whatsapp: "",
+        loveLetter:
+`2026 में तुम्हारा मेरी ज़िन्दगी आना एक सबसे बड़ी ख़ुशी है और मेरे दिल में सबसे पहला ख्याल सिर्फ तुम्हारा ही होता है। बहुत याद आते हैं तुम्हारे साथ बिताये हुए कुछ पल, वो हमारी पहली मुलाक़ात जिसमें हम दोनों दो अजनबी जैसे मिले और आज हम एक दूसरे को पहचान ने लगे हैं।
+मेरी ज़िंदगी में इतना प्यार, इतनी खुशियाँ, हँसी और सुकून लाने के लिए तुम्हारा दिल से शुक्रिया। तुमने मेरी ज़िंदगी के साधारण से दिनों को भी इतना खास बना दिया है कि अब हर छोटी-छोटी बात में भी खुशियाँ नज़र आने लगी हैं। तुम्हारा साथ मेरे लिए सिर्फ खुशी नहीं, बल्कि एक ऐसा सुकून है जिसे मैं शब्दों में बयां नहीं कर सकता।
+मैं खुद को बेहद खुशनसीब मानता हूँ कि तुम मेरी ज़िंदगी में हो और मुझे तुम्हें अपना कहने का हक मिला है। तुम्हारा मेरे साथ होना मेरी ज़िंदगी का सबसे खूबसूरत तोहफ़ा है। मैं नहीं जानता कि आने वाला वक्त हमारे लिए कितनी खुशियाँ और कितनी चुनौतियाँ लेकर आएगा, लेकिन एक बात का यकीन है कि तुम्हारा हाथ मेरे हाथ में हो, तो मैं हर रास्ता तय करना चाहता हूँ।
+2027 को लेकर मेरे दिल में कुछ सपने हैं, गुरु साहिब की कृपा से जरूर पूरे होंगे। तुम्हारे साथ एक ऐसी ज़िंदगी बनाना, जहाँ हर सुबह प्यार से शुरू हो और हर रात एक-दूसरे के साथ होने के सुकून में गुज़रे।
+मैं चाहता हूँ कि आने वाले हर दिन में हम और करीब आएँ, एक-दूसरे को और बेहतर समझें, साथ हँसें, कभी रूठें, फिर एक-दूसरे को मनाएँ और ज़िंदगी के हर खूबसूरत पल को साथ जिएँ।
+बस इतना चाहता हूँ कि आज, कल और आने वाले हर साल में तुम मेरे साथ रहो। वक्त बदलता रहे, साल गुजरते रहें, लेकिन तुम्हारे लिए मेरे दिल में जो प्यार और एहसास है, वो कभी कम न हो, बल्कि हर गुजरते दिन के साथ और गहरा होता जाए।
+इस नए साल की शुरुआत तुम्हारे नाम, मेरी हर खुशी तुम्हारे नाम और मेरी आने वाली पूरी ज़िंदगी तुम्हारे नाम।
+I love you meri Jaan❤️😘
+Happy New Year 2027✨`,
+        giftTitle: "A Romantic New Year Date & Endless Surprises",
+        giftMessage: "Valid Forever with Vinkal ❤️",
+        polaroids: [
+          {
+            caption: "Our First Magical Meet ✨",
+            gradient: "from-[#6d142e] via-[#8b1c36] to-[#d99b9b]",
+            emoji: "💫",
+            rotate: "-2.5deg",
+            photo: null
+          },
+          {
+            caption: "My Favourite Smile ❤️",
+            gradient: "from-[#3b0d1f] via-[#7a1632] to-[#f3d28c]",
+            emoji: "📸",
+            rotate: "1.8deg",
+            photo: null
+          },
+          {
+            caption: "Forever & Always 🕊️",
+            gradient: "from-[#6b1a33] via-[#9c2848] to-[#f4a7b9]",
+            emoji: "🌹",
+            rotate: "-1.5deg",
+            photo: null
+          }
+        ],
+        promises: [
+          { num: "01", title: "Respect & Support", text: "Always respecting, supporting and understanding you." },
+          { num: "02", title: "Beside You Always", text: "Standing beside you through good and difficult times." },
+          { num: "03", title: "Never Take For Granted", text: "Making time for you and never taking you for granted." },
+          { num: "04", title: "Grow Together", text: "Growing together, communicating honestly and building a beautiful future." },
+          { num: "05", title: "Choose You Every Day", text: "Choosing you, loving you and making efforts every single day." }
+        ],
+        wishes: [
+          { icon: "😊", title: "Happiness", text: "Happiness and endless smiles." },
+          { icon: "🕊️", title: "Health & Peace", text: "Good health and peace." },
+          { icon: "🌟", title: "Success", text: "Success in everything you dream of." },
+          { icon: "💪", title: "Confidence", text: "Confidence, strength and personal growth." },
+          { icon: "✈️", title: "Adventures", text: "Beautiful adventures and unforgettable memories." },
+          { icon: "❤️", title: "Love & Laughter", text: "A year full of love, laughter and togetherness." }
+        ]
+      };
+
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return Object.assign({}, DEFAULT_CONFIG, parsed, {
+              polaroids: Array.isArray(parsed.polaroids) && parsed.polaroids.length === 3
+                ? parsed.polaroids
+                : DEFAULT_CONFIG.polaroids
+            });
+          }
+        } catch (e) { /* ignore */ }
+        return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      }
+
+      function saveConfig() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) { /* ignore */ }
+      }
+
+      let config = loadConfig();
+      let currentSlide = 0;
+      const totalSlides = 7;
+      let typingTimer = null;
+
+      /* ================= CANVAS FX (PETALS, HEARTS, FIREWORKS) ================= */
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      let cw = window.innerWidth, ch = window.innerHeight;
+      const floaters = [];
+      const bursts = [];
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        cw = canvas.width = window.innerWidth;
+        ch = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 32; i++) {
+        floaters.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: 2 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: 0.4 + Math.random() * 0.75,
+          kind: i % 6 === 0 ? "heart" : (i % 4 === 0 ? "petal" : "spark"),
+          angle: Math.random() * Math.PI * 2
+        });
+      }
+
+      function triggerBurst(x, y, count = 28, includeHearts = false) {
+        const colors = ["#f3d28c", "#f4a7b9", "#d4af37", "#fff6ec", "#d99b9b"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+          const speed = 2 + Math.random() * 4.5;
+          bursts.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            decay: 0.015 + Math.random() * 0.012,
+            size: 3 + Math.random() * 4,
+            color: colors[i % colors.length],
+            heart: includeHearts && i % 4 === 0
+          });
+        }
+      }
+
+      function drawFx() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, cw, ch);
+
+        floaters.forEach((f) => {
+          f.x += f.vx;
+          f.y += f.vy;
+          f.angle += 0.012;
+          if (f.y > ch + 16) { f.y = -16; f.x = Math.random() * cw; }
+          if (f.x < -16) f.x = cw + 16;
+          if (f.x > cw + 16) f.x = -16;
+
+          ctx.save();
+          if (f.kind === "heart") {
+            ctx.globalAlpha = 0.28;
+            ctx.font = "14px serif";
+            ctx.fillText("❤️", f.x, f.y);
+          } else if (f.kind === "petal") {
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.angle);
+            ctx.fillStyle = "rgba(244, 167, 185, 0.35)";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, f.r * 1.4, f.r * 0.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "rgba(243, 210, 140, 0.5)";
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.07;
+          b.life -= b.decay;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+
+          ctx.save();
+          ctx.globalAlpha = b.life;
+          if (b.heart) {
+            ctx.font = `${b.size * 3.4}px serif`;
+            ctx.fillText("❤️", b.x, b.y);
+          } else {
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(drawFx);
+      }
+
+      /* ================= APPLY CONFIG TO UI ================= */
+      function applyTextConfig() {
+        const herEl = document.getElementById("display-her-name");
+        if (herEl) herEl.textContent = config.herName;
+        document.querySelectorAll(".letter-her-name").forEach((el) => { el.textContent = config.herName; });
+        const hisEl = document.getElementById("display-his-name");
+        if (hisEl) {
+          hisEl.innerHTML = `<span class="font-royal-hi">- तुम्हारा</span> <span class="font-vibes text-4xl tracking-wide ml-1">${config.hisName}</span><span>😊</span>`;
+        }
+        const gt = document.getElementById("display-gift-title");
+        if (gt) gt.textContent = config.giftTitle;
+        const gm = document.getElementById("display-gift-message");
+        if (gm) gm.textContent = config.giftMessage;
+      }
+
+      /* ================= NAVIGATION ================= */
+      const slides = document.querySelectorAll(".slide");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const navDotsWrap = document.getElementById("nav-dots");
+      const slideCounter = document.getElementById("slide-counter");
+
+      function buildDots() {
+        if (!navDotsWrap) return;
+        navDotsWrap.innerHTML = "";
+        for (let i = 0; i < totalSlides; i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "nav-dot" + (i === currentSlide ? " active" : "");
+          dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+          dot.addEventListener("click", () => goToSlide(i));
+          navDotsWrap.appendChild(dot);
+        }
+      }
+
+      function goToSlide(idx) {
+        currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+        if (navDotsWrap) {
+          navDotsWrap.querySelectorAll(".nav-dot").forEach((d, i) => {
+            d.classList.toggle("active", i === currentSlide);
+          });
+        }
+        if (btnPrev) btnPrev.disabled = currentSlide === 0;
+        if (btnNext) btnNext.disabled = currentSlide === totalSlides - 1;
+        if (slideCounter) slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+        if (currentSlide === 6) {
+          triggerBurst(cw * 0.25, ch * 0.28, 28, true);
+          setTimeout(() => triggerBurst(cw * 0.75, ch * 0.25, 28, true), 450);
+        }
+      }
+
+      if (btnPrev) btnPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
+      if (btnNext) btnNext.addEventListener("click", () => goToSlide(currentSlide + 1));
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+        if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+      });
+
+      /* ================= SLIDE 1 ================= */
+      const introGift = document.getElementById("intro-gift");
+      if (introGift) {
+        introGift.addEventListener("click", () => {
+          const box = introGift.querySelector(".gift-box");
+          if (box) box.classList.toggle("open");
+          const rect = introGift.getBoundingClientRect();
+          triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34, true);
+        });
+      }
+      const btnStart = document.getElementById("btn-start");
+      if (btnStart) {
+        btnStart.addEventListener("click", () => {
+          triggerBurst(cw * 0.5, ch * 0.45, 26, true);
+          goToSlide(1);
+        });
+      }
+
+      /* ================= SLIDE 2: LOVE LETTER + SLIDE TO UNSEAL ================= */
+      const envelope = document.getElementById("envelope");
+      const envelopeFlap = document.getElementById("envelope-flap");
+      const waxSealBtn = document.getElementById("wax-seal-btn");
+      const btnOpenLetter = document.getElementById("btn-open-letter");
+      const envelopeStage = document.getElementById("envelope-stage");
+      const letterStage = document.getElementById("letter-stage");
+      const letterPaper = document.getElementById("letter-paper");
+      const letterText = document.getElementById("letter-text");
+      const letterFooter = document.getElementById("letter-footer");
+      const btnSkipTyping = document.getElementById("btn-skip-typing");
+      const btnCloseLetter = document.getElementById("btn-close-letter");
+
+      const unsealTrack = document.getElementById("unseal-track");
+      const unsealThumb = document.getElementById("unseal-thumb");
+      const unsealFill = document.getElementById("unseal-fill");
+
+      let letterOpened = false;
+
+      function resetUnsealSlider() {
+        if (unsealThumb) unsealThumb.style.left = "4px";
+        if (unsealFill) unsealFill.style.width = "0%";
+      }
+
+      function openLoveLetter() {
+        if (letterOpened) return;
+        if (!envelope || !envelopeStage || !letterStage || !letterText || !letterFooter) return;
+        letterOpened = true;
+        envelope.classList.add("open");
+        triggerBurst(cw * 0.5, ch * 0.4, 26, true);
+        setTimeout(() => {
+          envelopeStage.classList.add("hidden");
+          letterStage.classList.remove("hidden");
+          if (letterPaper) letterPaper.scrollTop = 0;
+          letterFooter.classList.add("hidden");
+          startTyping(config.loveLetter);
+        }, 500);
+      }
+
+      function startTyping(text) {
+        clearInterval(typingTimer);
+        if (!letterText || !letterFooter) return;
+        letterText.textContent = "";
+        let i = 0;
+        typingTimer = setInterval(() => {
+          letterText.textContent += text.charAt(i);
+          i++;
+          if (i >= text.length) {
+            clearInterval(typingTimer);
+            letterFooter.classList.remove("hidden");
+          }
+        }, 18);
+      }
+
+      // Slide-to-unseal pointer logic
+      if (unsealTrack && unsealThumb && unsealFill) {
+        let dragging = false;
+        const maxDist = () => Math.max(10, unsealTrack.clientWidth - unsealThumb.clientWidth - 8);
+
+        const moveThumb = (clientX) => {
+          const rect = unsealTrack.getBoundingClientRect();
+          const x = Math.max(0, Math.min(maxDist(), clientX - rect.left - unsealThumb.clientWidth / 2));
+          const pct = x / maxDist();
+          unsealThumb.style.left = `${4 + x}px`;
+          unsealFill.style.width = `${Math.round(pct * 100)}%`;
+          if (pct >= 0.7) {
+            dragging = false;
+            openLoveLetter();
+          }
+        };
+
+        unsealThumb.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          unsealThumb.setPointerCapture(e.pointerId);
+        });
+        unsealTrack.addEventListener("pointermove", (e) => {
+          if (dragging) moveThumb(e.clientX);
+        });
+        const stopDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (!letterOpened) resetUnsealSlider();
+        };
+        unsealThumb.addEventListener("pointerup", stopDrag);
+        unsealThumb.addEventListener("pointercancel", stopDrag);
+      }
+
+      if (waxSealBtn) waxSealBtn.addEventListener("click", (e) => { e.stopPropagation(); openLoveLetter(); });
+      if (envelopeFlap) envelopeFlap.addEventListener("click", (e) => { e.stopPropagation(); openLoveLetter(); });
+      if (envelope) envelope.addEventListener("click", openLoveLetter);
+      if (btnOpenLetter) btnOpenLetter.addEventListener("click", openLoveLetter);
+
+      if (btnSkipTyping) {
+        btnSkipTyping.addEventListener("click", () => {
+          clearInterval(typingTimer);
+          if (letterText) letterText.textContent = config.loveLetter;
+          if (letterFooter) letterFooter.classList.remove("hidden");
+        });
+      }
+      if (btnCloseLetter) {
+        btnCloseLetter.addEventListener("click", () => {
+          clearInterval(typingTimer);
+          letterOpened = false;
+          resetUnsealSlider();
+          if (letterStage) letterStage.classList.add("hidden");
+          if (envelopeStage) envelopeStage.classList.remove("hidden");
+          if (envelope) envelope.classList.remove("open");
+        });
+      }
+
+      /* ================= SLIDE 3: 3 POLAROIDS WITH 3D TILT ================= */
+      const polaroidGrid = document.getElementById("polaroid-grid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxMedia = document.getElementById("lightbox-media");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      function renderPolaroids() {
+        if (!polaroidGrid) return;
+        polaroidGrid.innerHTML = "";
+        config.polaroids.forEach((p, idx) => {
+          const card = document.createElement("div");
+          card.className = "polaroid";
+          card.style.transform = `rotate(${p.rotate})`;
+          card.innerHTML = `
+            <div class="washi-tape"></div>
+            <div class="polaroid-photo">
+              ${p.photo
+                ? `<img src="${p.photo}" alt="${p.caption}" />`
+                : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br ${p.gradient} text-white">
+                     <span class="text-4xl mb-1">${p.emoji}</span>
+                     <span class="font-kalam text-base opacity-90">Memory #${idx + 1}</span>
+                   </div>`
+              }
+              <label class="upload-badge absolute bottom-2 right-2 w-8 h-8 rounded-full bg-[#240814]/85 border border-[#f3d28c]/75 text-[#f3d28c] flex items-center justify-center text-sm cursor-pointer hover:scale-110 transition shadow-md" title="Upload photo">
+                📷
+                <input type="file" accept="image/*" class="hidden" data-idx="${idx}" />
+              </label>
+            </div>
+            <p class="font-kalam text-base text-[#3b0d1f] font-bold mt-2 text-center">${p.caption}</p>
+          `;
+
+          // Subtle 3D tilt on hover
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+            const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+            card.style.transform = `perspective(600px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) scale(1.03)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = `rotate(${p.rotate})`;
+          });
+
+          const badge = card.querySelector(".upload-badge");
+          if (badge) badge.addEventListener("click", (e) => e.stopPropagation());
+
+          const fileInput = card.querySelector('input[type="file"]');
+          if (fileInput) {
+            fileInput.addEventListener("change", (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                config.polaroids[idx].photo = ev.target.result;
+                saveConfig();
+                renderPolaroids();
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+
+          card.addEventListener("click", () => openLightbox(p));
+          polaroidGrid.appendChild(card);
+        });
+      }
+
+      function openLightbox(p) {
+        if (!lightbox || !lightboxMedia || !lightboxCaption) return;
+        lightboxMedia.innerHTML = p.photo
+          ? `<img src="${p.photo}" class="w-full h-full object-cover" alt="${p.caption}" />`
+          : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br ${p.gradient} text-white">
+               <span class="text-6xl mb-2">${p.emoji}</span>
+               <span class="font-kalam text-xl">Upload your favourite memory!</span>
+             </div>`;
+        lightboxCaption.textContent = p.caption;
+        lightbox.classList.remove("hidden");
+      }
+
+      if (lightboxClose && lightbox) lightboxClose.addEventListener("click", () => lightbox.classList.add("hidden"));
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) lightbox.classList.add("hidden");
+        });
+      }
+
+      /* ================= SLIDE 4: 5 PROMISES ================= */
+      const promisesGrid = document.getElementById("promises-grid");
+      const promisesCounter = document.getElementById("promises-counter");
+      const btnRevealAllPromises = document.getElementById("btn-reveal-all-promises");
+      const revealedPromises = new Set();
+
+      function updatePromisesCounter() {
+        if (promisesCounter) {
+          promisesCounter.textContent = `Revealed: ${revealedPromises.size} / ${config.promises.length}`;
+        }
+      }
+
+      function renderPromises() {
+        if (!promisesGrid) return;
+        promisesGrid.innerHTML = "";
+        config.promises.forEach((pr, idx) => {
+          const el = document.createElement("div");
+          el.className = "flip-card";
+          el.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="text-xs tracking-[0.22em] text-[#f3d28c] mb-1">PROMISE ${pr.num}</span>
+                <h3 class="font-serif-lux text-lg text-[#fff6ec]">${pr.title}</h3>
+                <span class="text-[11px] text-[#f4a7b9] mt-2">Tap to flip 🤍</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="font-kalam text-base sm:text-lg leading-snug font-bold">${pr.text}</p>
+              </div>
+            </div>
+          `;
+          el.addEventListener("click", () => {
+            const isFlipped = el.classList.toggle("flipped");
+            if (isFlipped) revealedPromises.add(idx);
+            else revealedPromises.delete(idx);
+            updatePromisesCounter();
+            const r = el.getBoundingClientRect();
+            triggerBurst(r.left + r.width / 2, r.top + r.height / 2, 10, true);
+          });
+          promisesGrid.appendChild(el);
+        });
+        updatePromisesCounter();
+      }
+
+      if (btnRevealAllPromises && promisesGrid) {
+        btnRevealAllPromises.addEventListener("click", () => {
+          promisesGrid.querySelectorAll(".flip-card").forEach((c, idx) => {
+            c.classList.add("flipped");
+            revealedPromises.add(idx);
+          });
+          updatePromisesCounter();
+          triggerBurst(cw * 0.5, ch * 0.5, 22, true);
+        });
+      }
+
+      /* ================= SLIDE 5: 6 SKY LANTERNS ================= */
+      const wishesGrid = document.getElementById("wishes-grid");
+      const wishFloatingCard = document.getElementById("wish-floating-card");
+      const wishFloatingTitle = document.getElementById("wish-floating-title");
+      const wishFloatingText = document.getElementById("wish-floating-text");
+
+      function renderWishes() {
+        if (!wishesGrid) return;
+        wishesGrid.innerHTML = "";
+        config.wishes.forEach((w) => {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = "wish-lantern p-4 flex flex-col items-center justify-center text-center min-h-[104px]";
+          el.innerHTML = `
+            <span class="text-2xl mb-1">${w.icon}</span>
+            <span class="font-serif-lux text-sm sm:text-base font-semibold">${w.title}</span>
+          `;
+          el.addEventListener("click", () => {
+            wishesGrid.querySelectorAll(".wish-lantern").forEach((l) => l.classList.remove("revealed"));
+            el.classList.add("revealed");
+            if (wishFloatingCard && wishFloatingTitle && wishFloatingText) {
+              wishFloatingTitle.textContent = `${w.icon} ${w.title}`;
+              wishFloatingText.textContent = w.text;
+              wishFloatingCard.classList.remove("hidden");
+            }
+            const r = el.getBoundingClientRect();
+            triggerBurst(r.left + r.width / 2, r.top + r.height / 2, 18, false);
+          });
+          wishesGrid.appendChild(el);
+        });
+      }
+
+      /* ================= SLIDE 6: GIFT BOX + PRESS & HOLD RING ================= */
+      const giftStage = document.getElementById("gift-stage");
+      const mainGiftBox = document.getElementById("main-gift-box");
+      const holdUnwrapBtn = document.getElementById("hold-unwrap-btn");
+      const holdRingProgress = document.getElementById("hold-ring-progress");
+      const btnUnwrapGift = document.getElementById("btn-unwrap-gift");
+      const voucherStage = document.getElementById("voucher-stage");
+      const btnRewrapGift = document.getElementById("btn-rewrap-gift");
+      const btnEditGiftQuick = document.getElementById("btn-edit-gift-quick");
+
+      let giftUnwrapped = false;
+      function unwrapGift() {
+        if (giftUnwrapped) return;
+        giftUnwrapped = true;
+        if (mainGiftBox) {
+          const box = mainGiftBox.querySelector(".gift-box");
+          if (box) box.classList.add("open");
+          const r = mainGiftBox.getBoundingClientRect();
+          triggerBurst(r.left + r.width / 2, r.top + r.height / 2, 42, true);
+        }
+        setTimeout(() => {
+          if (giftStage) giftStage.classList.add("hidden");
+          if (voucherStage) voucherStage.classList.remove("hidden");
+        }, 500);
+      }
+
+      if (holdUnwrapBtn && holdRingProgress) {
+        let holdInterval = null;
+        let holdStart = 0;
+        const holdDuration = 1200;
+        const circumference = 264;
+
+        const stopHold = () => {
+          clearInterval(holdInterval);
+          holdInterval = null;
+          if (!giftUnwrapped) holdRingProgress.style.strokeDashoffset = `${circumference}`;
+        };
+
+        const startHold = (e) => {
+          e.preventDefault();
+          if (giftUnwrapped) return;
+          holdStart = Date.now();
+          holdInterval = setInterval(() => {
+            const elapsed = Date.now() - holdStart;
+            const pct = Math.min(1, elapsed / holdDuration);
+            holdRingProgress.style.strokeDashoffset = `${circumference * (1 - pct)}`;
+            if (pct >= 1) {
+              stopHold();
+              unwrapGift();
+            }
+          }, 24);
+        };
+
+        holdUnwrapBtn.addEventListener("pointerdown", startHold);
+        holdUnwrapBtn.addEventListener("pointerup", stopHold);
+        holdUnwrapBtn.addEventListener("pointerleave", stopHold);
+        holdUnwrapBtn.addEventListener("pointercancel", stopHold);
+      }
+
+      if (mainGiftBox) mainGiftBox.addEventListener("click", unwrapGift);
+      if (btnUnwrapGift) btnUnwrapGift.addEventListener("click", unwrapGift);
+      if (btnRewrapGift) {
+        btnRewrapGift.addEventListener("click", () => {
+          giftUnwrapped = false;
+          if (holdRingProgress) holdRingProgress.style.strokeDashoffset = "264";
+          if (voucherStage) voucherStage.classList.add("hidden");
+          if (giftStage) giftStage.classList.remove("hidden");
+          const box = mainGiftBox ? mainGiftBox.querySelector(".gift-box") : null;
+          if (box) box.classList.remove("open");
+        });
+      }
+
+      /* ================= SLIDE 7: FINALE ================= */
+      const finaleInput = document.getElementById("finale-upload-input");
+      const finaleImg = document.getElementById("finale-photo-img");
+      const finalePlaceholder = document.getElementById("finale-photo-placeholder");
+
+      function loadFinalePhoto() {
+        try {
+          const saved = localStorage.getItem("paakhi_finale_photo");
+          if (saved && finaleImg && finalePlaceholder) {
+            finaleImg.src = saved;
+            finaleImg.classList.remove("hidden");
+            finalePlaceholder.classList.add("hidden");
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      if (finaleInput) {
+        finaleInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (finaleImg && finalePlaceholder) {
+              finaleImg.src = ev.target.result;
+              finaleImg.classList.remove("hidden");
+              finalePlaceholder.classList.add("hidden");
+            }
+            try { localStorage.setItem("paakhi_finale_photo", ev.target.result); } catch (err) { /* ignore */ }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const btnHug = document.getElementById("btn-hug");
+      const hugModal = document.getElementById("hug-modal");
+      const hugClose = document.getElementById("hug-close");
+      if (btnHug && hugModal) {
+        btnHug.addEventListener("click", () => {
+          hugModal.classList.remove("hidden");
+          triggerBurst(cw * 0.5, ch * 0.5, 36, true);
+        });
+      }
+      if (hugClose && hugModal) hugClose.addEventListener("click", () => hugModal.classList.add("hidden"));
+
+      const btnOpenWishModal = document.getElementById("btn-open-wish-modal");
+      const wishModal = document.getElementById("wish-modal");
+      const wishModalClose = document.getElementById("wish-modal-close");
+      const wishReplyInput = document.getElementById("wish-reply-input");
+      const btnSendWhatsapp = document.getElementById("btn-send-whatsapp");
+      const btnCopyReply = document.getElementById("btn-copy-reply");
+      const copyFeedback = document.getElementById("copy-feedback");
+
+      if (btnOpenWishModal && wishModal) btnOpenWishModal.addEventListener("click", () => wishModal.classList.remove("hidden"));
+      if (wishModalClose && wishModal) wishModalClose.addEventListener("click", () => wishModal.classList.add("hidden"));
+
+      if (btnSendWhatsapp) {
+        btnSendWhatsapp.addEventListener("click", () => {
+          const msg = (wishReplyInput && wishReplyInput.value.trim())
+            || "Happy New Year 2027 my love! I loved the surprise so much ❤️";
+          const phone = (config.whatsapp || "").replace(/\D/g, "");
+          const url = phone
+            ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      if (btnCopyReply) {
+        btnCopyReply.addEventListener("click", () => {
+          const msg = (wishReplyInput && wishReplyInput.value.trim())
+            || "Happy New Year 2027 my love! I loved the surprise so much ❤️";
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+          document.body.removeChild(ta);
+          if (copyFeedback) {
+            copyFeedback.classList.remove("hidden");
+            setTimeout(() => copyFeedback.classList.add("hidden"), 2200);
+          }
+        });
+      }
+
+      const btnReplay = document.getElementById("btn-replay");
+      if (btnReplay) {
+        btnReplay.addEventListener("click", () => {
+          goToSlide(0);
+          triggerBurst(cw * 0.5, ch * 0.3, 30, true);
+        });
+      }
+
+      /* ================= CUSTOMIZE EDITOR MODAL ================= */
+      const editorModal = document.getElementById("editor-modal");
+      const btnOpenEditor = document.getElementById("btn-open-editor");
+      const editorClose = document.getElementById("editor-close");
+      const btnSaveEditor = document.getElementById("btn-save-editor");
+      const btnResetEditor = document.getElementById("btn-reset-editor");
+
+      function openEditor() {
+        if (!editorModal) return;
+        document.getElementById("edit-her-name").value = config.herName;
+        document.getElementById("edit-his-name").value = config.hisName;
+        document.getElementById("edit-whatsapp").value = config.whatsapp || "";
+        document.getElementById("edit-letter").value = config.loveLetter;
+        document.getElementById("edit-gift-title").value = config.giftTitle;
+        document.getElementById("edit-gift-msg").value = config.giftMessage;
+        editorModal.classList.remove("hidden");
+      }
+
+      if (btnOpenEditor) btnOpenEditor.addEventListener("click", openEditor);
+      if (btnEditGiftQuick) btnEditGiftQuick.addEventListener("click", openEditor);
+      if (editorClose && editorModal) editorClose.addEventListener("click", () => editorModal.classList.add("hidden"));
+
+      if (btnSaveEditor && editorModal) {
+        btnSaveEditor.addEventListener("click", () => {
+          config.herName = document.getElementById("edit-her-name").value.trim() || "Paakhi";
+          config.hisName = document.getElementById("edit-his-name").value.trim() || "Vinkal";
+          config.whatsapp = document.getElementById("edit-whatsapp").value.trim();
+          config.loveLetter = document.getElementById("edit-letter").value.trim() || DEFAULT_CONFIG.loveLetter;
+          config.giftTitle = document.getElementById("edit-gift-title").value.trim() || DEFAULT_CONFIG.giftTitle;
+          config.giftMessage = document.getElementById("edit-gift-msg").value.trim() || DEFAULT_CONFIG.giftMessage;
+          saveConfig();
+          applyTextConfig();
+          editorModal.classList.add("hidden");
+        });
+      }
+
+      if (btnResetEditor && editorModal) {
+        btnResetEditor.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem("paakhi_finale_photo");
+          } catch (e) { /* ignore */ }
+          config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+          applyTextConfig();
+          renderPolaroids();
+          editorModal.classList.add("hidden");
+        });
+      }
+
+      /* ================= BOOT ================= */
+      applyTextConfig();
+      buildDots();
+      renderPolaroids();
+      renderPromises();
+      renderWishes();
+      loadFinalePhoto();
+      goToSlide(0);
+      drawFx();
+      setTimeout(() => triggerBurst(cw * 0.5, ch * 0.28, 30, true), 450);
+    });
+  </script>
+</body>
+</html>
